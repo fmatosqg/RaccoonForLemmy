@@ -12,7 +12,6 @@ kotlin {
                 @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
                 implementation(compose.components.resources)
 
-                implementation(libs.compose.ui.backhandler)
                 implementation(libs.compose.multiplatform.media.player)
                 implementation(libs.kodein.compose)
                 implementation(libs.androidx.navigation.compose)
@@ -91,6 +90,11 @@ kotlin {
         val commonTest by getting {
             dependencies {
                 implementation(kotlin("test"))
+            }
+        }
+        val androidMain by getting {
+            dependencies {
+                implementation(libs.compose.ui.backhandler)
             }
         }
         val androidUnitTest by getting {
