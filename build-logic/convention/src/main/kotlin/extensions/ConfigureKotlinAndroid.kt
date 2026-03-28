@@ -15,6 +15,8 @@ internal fun Project.configureKotlinAndroid(extension: LibraryExtension) =
         compileSdk = libs.findVersion("android-compileSdk").version
         defaultConfig {
             minSdk = libs.findVersion("android-minSdk").version
+//            testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+            testInstrumentationRunner = "androidx.test.ext.junit.runners.AndroidJUnit4"
         }
         compileOptions {
             sourceCompatibility = JavaVersion.VERSION_11

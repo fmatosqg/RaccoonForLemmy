@@ -11,11 +11,11 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
-internal class DefaultPostCategorizer(
+internal class LlamaCppCategorizer(
     private val modelDownloader: ModelDownloader,
     private val engine: InferenceEngine,
     private val scope: CoroutineScope = CoroutineScope(Dispatchers.Default),
-) : PostCategorizer {
+) : BasePostCategorizer() {
 
     private val modelUrl =
         "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct-GGUF/resolve/main/smollm2-360m-instruct-q8_0.gguf"
@@ -55,7 +55,7 @@ internal class DefaultPostCategorizer(
     }
 
     private val lock = Mutex(false)
-    override suspend fun categorize(postHeadline: String): String? {
+    override suspend fun performCategorization(postHeadline: String): String? {
 
         return lock.withLock {
             categorizeInternal(postHeadline)
@@ -111,5 +111,9 @@ internal class DefaultPostCategorizer(
         }
 
         return categoriesMap[postHeadline] ?: "no value"
+    }
+
+    override suspend fun detectLanguage(postHeadline: String): String? {
+        TODO("Not yet implemented")
     }
 }
